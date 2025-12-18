@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ursho - URL Shortener Homepage</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-[#1F2937] dark:text-gray-200">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="flex flex-1 justify-center">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 dark:border-gray-700 px-6 sm:px-10 py-4">
+<div class="flex items-center gap-3">
+<div class="size-6 text-primary">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M6 6H42L36 24L42 42H6L12 24L6 6Z"></path></svg>
+</div>
+<h2 class="text-xl font-bold tracking-[-0.015em]">Ursho</h2>
+</div>
+</header>
+<main class="flex-grow">
+<div class="px-4 sm:px-10 py-16 sm:py-24 @container">
+<div class="flex flex-col gap-6 sm:gap-8 items-center justify-center p-4 text-center">
+<div class="flex flex-col gap-2">
+<h1 class="text-4xl font-black leading-tight tracking-[-0.033em] sm:text-5xl">Create Short, Memorable Links</h1>
+<h2 class="text-base font-normal leading-normal text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">A simple and powerful tool to shorten long URLs and track their performance. Your links, your brand.</h2>
+</div>
+<label class="flex flex-col min-w-40 h-14 w-full max-w-[560px] sm:h-16">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full shadow-sm">
+<input id="urlInput" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-[#1F2937] dark:text-gray-200 dark:bg-background-dark focus:outline-0 focus:ring-2 focus:ring-primary focus:ring-opacity-50 border border-gray-300 dark:border-gray-600 bg-white focus:border-primary h-full placeholder:text-gray-500 px-4 sm:px-5 rounded-r-none text-sm font-normal leading-normal sm:text-base" placeholder="Paste your long URL here to shorten it" value=""/>
+<button id="shortenBtn" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-r-xl h-full px-4 sm:px-6 bg-primary text-white text-sm font-bold tracking-[0.015em] sm:text-base hover:bg-blue-700 transition-colors">
+<span class="truncate">Shorten</span>
+</button>
+</div>
+</label>
+</div>
+</div>
+
+<div id="resultSection" class="px-4 sm:px-10 pb-16 sm:pb-24" style="display: none;">
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+<div class="flex w-full flex-col items-stretch justify-center gap-3 p-4 sm:p-6">
+<p id="shortUrl" class="text-lg font-bold"></p>
+<div class="flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+<p id="originalUrl" class="text-gray-600 dark:text-gray-400 text-sm font-normal leading-normal truncate"></p>
+<button id="copyBtn" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-primary text-white text-sm font-medium leading-normal hover:bg-blue-700 transition-colors self-start sm:self-center">
+<span class="truncate">Copy</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+
+<div class="flex flex-col gap-10 px-4 sm:px-10 py-10 @container bg-gray-50 dark:bg-gray-900/50">
+<div class="flex flex-col gap-4 max-w-[720px]">
+<h1 class="text-[32px] font-bold leading-tight tracking-[-0.033em] sm:text-4xl sm:font-black">Why Choose Ursho?</h1>
+<p class="text-base font-normal leading-normal text-gray-600 dark:text-gray-400">Discover the features that make our URL shortener the best choice for your needs.</p>
+</div>
+<div class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
+<div class="flex flex-1 gap-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 flex-col">
+<div class="text-primary"><span class="material-symbols-outlined !text-3xl">link</span></div>
+<div class="flex flex-col gap-1">
+<h2 class="text-base font-bold leading-tight">Easy to Use</h2>
+<p class="text-gray-600 dark:text-gray-400 text-sm font-normal leading-normal">Create short links in seconds with our simple and intuitive interface.</p>
+</div>
+</div>
+<div class="flex flex-1 gap-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 flex-col">
+<div class="text-primary"><span class="material-symbols-outlined !text-3xl">bar_chart</span></div>
+<div class="flex flex-col gap-1">
+<h2 class="text-base font-bold leading-tight">Detailed Analytics</h2>
+<p class="text-gray-600 dark:text-gray-400 text-sm font-normal leading-normal">Track clicks, geographic location, and referrers for every shortened link.</p>
+</div>
+</div>
+<div class="flex flex-1 gap-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 flex-col">
+<div class="text-primary"><span class="material-symbols-outlined !text-3xl">edit</span></div>
+<div class="flex flex-col gap-1">
+<h2 class="text-base font-bold leading-tight">Custom Links</h2>
+<p class="text-gray-600 dark:text-gray-400 text-sm font-normal leading-normal">Brand your links with custom domains and memorable back-halves.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="border-t border-gray-200 dark:border-gray-700 px-4 sm:px-10 py-6">
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+<p class="text-sm text-gray-500 dark:text-gray-400">© 2025 Ursho. All rights reserved.</p>
+<div class="flex items-center gap-6">
+<a class="text-sm text-gray-500 dark:text-gray-400 hover:text-primary transition-colors" href="#">About</a>
+<a class="text-sm text-gray-500 dark:text-gray-400 hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-sm text-gray-500 dark:text-gray-400 hover:text-primary transition-colors" href="#">Privacy Policy</a>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</div>
+</div>
+<script>
+    const urlInput = document.getElementById('urlInput');
+    const shortenBtn = document.getElementById('shortenBtn');
+    const resultSection = document.getElementById('resultSection');
+    const shortUrlElement = document.getElementById('shortUrl');
+    const originalUrlElement = document.getElementById('originalUrl');
+    const copyBtn = document.getElementById('copyBtn');
+
+    // Enter tuşu ile kısaltma
+    urlInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            shortenUrl();
+        }
+    });
+
+    // Buton tıklama ile kısaltma
+    shortenBtn.addEventListener('click', shortenUrl);
+
+    async function shortenUrl() {
+        const url = urlInput.value.trim();
+        
+        if (!url) {
+            alert('Lütfen bir URL girin');
+            return;
+        }
+
+        // URL formatını kontrol et
+        try {
+            new URL(url);
+        } catch (e) {
+            // http:// veya https:// yoksa ekle
+            if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                urlInput.value = 'https://' + url;
+            } else {
+                alert('Geçerli bir URL girin');
+                return;
+            }
+        }
+
+        // Butonu devre dışı bırak
+        shortenBtn.disabled = true;
+        shortenBtn.innerHTML = '<span class="truncate">Kısaltılıyor...</span>';
+
+        try {
+            const response = await fetch('/api/shorten', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ url: urlInput.value })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                // Sonuçları göster
+                shortUrlElement.textContent = data.shortUrl;
+                originalUrlElement.textContent = `Original: ${data.originalUrl}`;
+                resultSection.style.display = 'block';
+                
+                // Sayfayı sonuca kaydır
+                resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                alert(data.error || 'Bir hata oluştu');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('Bir hata oluştu. Lütfen tekrar deneyin.');
+        } finally {
+            // Butonu tekrar aktif et
+            shortenBtn.disabled = false;
+            shortenBtn.innerHTML = '<span class="truncate">Shorten</span>';
+        }
+    }
+
+    // Kopyalama butonu
+    copyBtn.addEventListener('click', () => {
+        const shortUrl = shortUrlElement.textContent;
+        navigator.clipboard.writeText(shortUrl).then(() => {
+            copyBtn.innerHTML = '<span class="truncate">Copied!</span>';
+            setTimeout(() => {
+                copyBtn.innerHTML = '<span class="truncate">Copy</span>';
+            }, 2000);
+        }).catch(err => {
+            console.error('Copy failed:', err);
+            alert('Kopyalama başarısız oldu');
+        });
+    });
+</script>
+</body></html>
