@@ -21,7 +21,7 @@ Projeyi kendi bilgisayarınızda çalıştırmak için şu adımları izleyin:
 
 1.  **Projeyi İndirin:**
     ```bash
-    git clone [https://github.com/KULLANICI_ADIN/REPO_ADIN.git](https://github.com/KULLANICI_ADIN/REPO_ADIN.git)
+    git clone https://github.com/elifdag/ursho.git
     cd ursho
     ```
 
@@ -43,6 +43,3 @@ Projeyi kendi bilgisayarınızda çalıştırmak için şu adımları izleyin:
 1.  Açılan sayfada kutucuğa kısaltmak istediğiniz uzun linki yapıştırın.
 2.  "Kısalt" butonuna tıklayın.
 3.  Size verilen kısa linki kopyalayıp kullanabilirsiniz!
-
----
-*Bu proje eğitim amaçlı geliştirilmiştir.*
